@@ -52,6 +52,8 @@ segmentation:
       min_segment_width_px: 20 # minimum width (px) for a left/right segment (wood / foreground)
       window_size: 7 # Size of window used for computation of local standard deviation
       background_local_std_threshold: 0.009 # Median local std below this = background (not rock)
+      max_diff: 0.5 # maximum allowed difference between the current core width and the previous core width, as a fraction of the previous core width(if larger: Fallback logic gets triggered)
+      max_up_down_diff: 0.1 # maximum allowed diffeence of the up or down bounding box y-coordinate and the closest y_line, as a fraction of the previous core width (if larger: Fallback to previous bbox)
 
   cuttings:
     downscale_factor: 0.25 # scale images by this factor before segmenting (< 1.0 speeds up morphology)

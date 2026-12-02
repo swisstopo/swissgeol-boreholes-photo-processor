@@ -28,6 +28,12 @@ class SegmentationCoreTrimConfig:
     min_segment_width_px: int = 20  # minimum width (px) for a left/right segment (wood / foreground)
     window_size: int = 7  # Window size used for computation of local standard deviation
     background_local_std_threshold: float = 0.009  # Median local std below this = background (not rock)
+    # maximum allowed difference between the current core width and the previous core width,
+    # as a fraction of the previous core width(if larger: Fallback logic gets triggered)
+    max_diff: float = 0.5
+    # maximum allowed difference of the up or down bounding box y-coordinate and the closest y_line,
+    # as a fraction of the previous core width (if larger: Fallback to previous bbox)
+    max_up_down_diff: float = 0.1
 
 
 @dataclass
