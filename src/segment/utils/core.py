@@ -239,7 +239,7 @@ def _find_top_bottom_intervals(
             reverse=True,
         )
         if detections
-        else [(0, height - 1)]
+        else [(0, 0)]
     )
 
 
@@ -294,7 +294,10 @@ def segment_core(
         wood_lengths.append(sum([wood_end - wood_start for wood_start, wood_end in wood_intervals]))
 
     top_trim, bottom_trim = _find_top_bottom_intervals(
-        img_gray=trimmed_gray, y_lines=y_lines, wood_lengths=wood_lengths, config=config
+        img_gray=trimmed_gray,
+        y_lines=y_lines,
+        wood_lengths=wood_lengths,
+        config=config,
     )[0]
 
     return CoreSegmentResult(
